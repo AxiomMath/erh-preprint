@@ -1,0 +1,516 @@
+% Compile twice with pdflatex.  No external bibliography or figures are needed.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,microtype,needspace,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!40!black,
+  citecolor=blue!40!black,urlcolor=blue!40!black]{hyperref}
+\urlstyle{same}
+\hypersetup{pdftitle={The Elkies--Klagsbrun--Li curve has rank 32},
+  pdfsubject={An application of the Dedekind-zeta ERH theorem and a published class-group certificate}}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{computation}[theorem]{Cited computation}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Sha}{\operatorname{Sha}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\corank}{\operatorname{corank}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\N}{\operatorname{N}}
+\newcommand{\Gal}{\operatorname{Gal}}
+
+\title{The Elkies--Klagsbrun--Li curve has rank 32}
+\author{}
+\date{27 November 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.6em}
+
+\begin{abstract}
+We determine the Mordell--Weil rank of the Elkies--Klagsbrun--Li curve
+recorded as curve 4239 in the ICARM database. The proof combines the
+Dedekind-zeta ERH theorem with Jain's published binary relation certificate
+for the class group of the associated cubic field. The certificate gives
+a class-group 2-rank bound of 21, and the Brumer--Kramer inequality gives
+a 2-Selmer bound of 33. The 2-parity theorem and the 32 known independent
+rational points then imply that the rank is exactly 32. We verify that
+the required Dedekind zeta functions belong to totally real fields.
+Neither the Birch--Swinnerton-Dyer conjecture nor finiteness of the
+Tate--Shafarevich group is used.
+\end{abstract}
+
+\section{Introduction}
+
+Explicit determination of the rank of an elliptic curve requires both
+independent rational points and an upper bound. A useful approach to the
+second problem is to bound the 2-rank of the class group of a cubic field
+associated with the curve. Klagsbrun, Sherman, and Weigandt used this
+method to determine the rank of Elkies's rank-28 curve under a Dedekind-zeta
+GRH hypothesis \cite{ksw}. The algebraic step is the descent bound of
+Brumer and Kramer \cite[Proposition~7.1]{bk}.
+
+The curve considered here was discovered by Elkies, Klagsbrun, and Li,
+who exhibited 32 independent rational points \cite{ekl}. Jain's
+\texttt{rankbound} database subsequently supplied a certificate giving
+the matching upper bound under a Dedekind-zeta GRH hypothesis
+\cite{jaincode,jaindata}. We use the Dedekind-zeta ERH theorem
+\cite{erh} to remove that hypothesis. The purpose of this paper is to
+give the resulting proof and to identify precisely the totally real
+fields to which the analytic theorem is applied. The large binary
+relation calculation is taken from the published certificate.
+
+Let $E/\Q$ be the elliptic curve
+\begin{equation}\label{eq:curve}
+ E:\qquad y^2+xy=x^3+Ax+B,
+\end{equation}
+where the coefficients are the following exact integers:
+\begin{align*}
+A={}&-28623928991398919165500467001947502452240040593445344054331428726899413,\\
+B={}&16366380970220279630250861194633604823688757308892533348\cdot10^{50}\\
+ &\quad+75693440181143871885452358966522018914326964558817.
+\end{align*}
+This is ICARM curve 4239 \cite{ekl}.
+
+\begin{theorem}\label{thm:main}
+The elliptic curve $E$ in \eqref{eq:curve} has Mordell--Weil rank
+\[
+ \rk E(\Q)=32.
+\]
+\end{theorem}
+
+The analytic input is stated in Theorem~\ref{thm:erh}; it is \cite[Corollary~1.2]{erh}. Section~\ref{sec:field} identifies the
+cubic field and the class characters involved. Section~\ref{sec:class}
+states the published computational input and derives the class-group
+bound. Section~\ref{sec:descent} computes the local descent terms, and
+Section~\ref{sec:parity} completes the proof by Selmer parity.
+
+Throughout, $\Cl(K)$ denotes the ordinary ideal class group of a number
+field $K$, and $\Sha(E/\Q)$ denotes the Tate--Shafarevich group.
+All dimensions of groups killed by 2 are taken over $\F_2$.
+
+\section{The cubic field and the analytic input}\label{sec:field}
+
+We use the following form of the Dedekind-zeta ERH theorem. It is \cite[Corollary~1.2]{erh}.
+
+\begin{theorem}[Dedekind-zeta ERH, {\cite{erh}}]\label{thm:erh}
+For every totally real number field $F$, every zero $\rho$ of $\zeta_F(s)$
+in the critical strip $0<\Re(\rho)<1$ satisfies $\Re(\rho)=\tfrac12$.
+\end{theorem}
+
+The change of variables
+\[
+ X=4x,\qquad Y=8y+4x
+\]
+transforms \eqref{eq:curve} into
+\begin{equation}\label{eq:f}
+ Y^2=f(X),\qquad f(X)=X^3+X^2+16AX+64B.
+\end{equation}
+Put $K=\Q(\theta)$, where $f(\theta)=0$.
+
+\begin{lemma}\label{lem:real}
+The field $K$ is a totally real cubic field, and $E(\Q)[2]=0$.
+\end{lemma}
+\begin{proof}
+Modulo 7, the polynomial $f$ is $X^3+X^2+5X+2$. Its values at
+$0,1,\ldots,6$ are respectively $2,2,3,4,4,2,4$. It has no root and is
+therefore irreducible over $\F_7$, hence over $\Q$. This also proves
+$E(\Q)[2]=0$, since the nonidentity 2-torsion points on \eqref{eq:f}
+have $Y=0$.
+
+The usual Weierstrass invariants \cite[Chapter~III, \S1]{silverman} give
+\begin{equation}\label{eq:invariants}
+ \begin{split}
+ c_4&=1-48A,\qquad c_6=-1+72A-864B,\\
+ \Delta&=A^2-B-64A^3-432B^2+72AB.
+ \end{split}
+\end{equation}
+Here $\Delta>0$; its factorization is recorded in
+\eqref{eq:deltafactor} below. Since $\disc(f)=256\Delta>0$, the cubic
+$f$ has three real roots. Thus $K$ is totally real.
+\end{proof}
+
+\begin{lemma}\label{lem:characters}
+Every nontrivial quadratic character of $\Cl(K)$ has a Hecke
+$L$-function satisfying the Riemann hypothesis.
+\end{lemma}
+\begin{proof}
+Let $H$ be the ordinary Hilbert class field of $K$. Artin reciprocity
+identifies $\Gal(H/K)$ with $\Cl(K)$, and $H/K$ is unramified at all
+places, including the real places
+\cite[Definition~7.6.1 and Proposition~7.6.3]{sharifi}. In particular,
+$H$ is totally real.
+
+A nontrivial quadratic class character $\chi$ corresponds to a quadratic
+extension $L_\chi/K$ contained in $H$. The field $L_\chi$ is therefore
+totally real of degree six over $\Q$. The quadratic Artin--Hecke
+factorization is
+\begin{equation}\label{eq:zeta}
+ \zeta_{L_\chi}(s)=\zeta_K(s)L(s,\chi).
+\end{equation}
+The identity follows by comparing Euler factors at the split and inert
+primes, followed by meromorphic continuation.
+The nontrivial Hecke $L$-function $L(s,\chi)$ is entire. An off-critical-line
+zero in the critical strip would give such a zero of $\zeta_{L_\chi}(s)$,
+contrary to Theorem~\ref{thm:erh}. The class-field factorization and
+analytic properties used here are also the ones in
+\cite[\S2]{bdf} and \cite[Remark~4.1]{ksw}.
+\end{proof}
+
+The distinction between the ordinary and narrow class groups is essential:
+the former gives extensions unramified at the real places. Consequently,
+the proof only uses the Dedekind-zeta theorem for totally real fields.
+For its nontrivial class characters, the relevant fields have degree six.
+
+\section{The published class-group calculation}\label{sec:class}
+
+Let $D_K$ be the discriminant of $K$ and, for $T>1$, let
+\[
+ \mathcal B(T)=\{\mathfrak p\subset\mathcal O_K:
+  \mathfrak p\text{ is prime},\ \N\mathfrak p<T\}.
+\]
+The bound of Belabas, Diaz y Diaz, and Friedman
+\cite[Corollary~2.2, equation~(10)]{bdf} applies if
+\begin{equation}\label{eq:bdf}
+\begin{split}
+2\sum_{(\N\mathfrak p)^m<T}
+ \frac{\log\N\mathfrak p}{(\N\mathfrak p)^{m/2}}
+ \left(1-\frac{m\log\N\mathfrak p}{\log T}\right)
+>{}&\log D_K
+ -3\left(\gamma+\log(8\pi)-\frac{\pi^2}{2\log T}\right)\\
+ &-3\left(\frac\pi2-\frac{4C}{\log T}\right),
+\end{split}
+\end{equation}
+where $\gamma$ is Euler's constant and
+$C=\sum_{j\ge0}(-1)^j/(2j+1)^2$ is Catalan's constant. The sum runs over
+prime ideals and positive integers $m$.
+
+For generation modulo $2\Cl(K)$, their argument requires RH only for
+quadratic class characters: if the small primes do not span this quotient,
+a nonzero character of the quotient annihilates all their classes.
+This is exactly the restriction in \cite[Remark~4.1]{ksw}. By
+Lemma~\ref{lem:characters}, the required RH statements hold.
+
+\begin{computation}[Jain, {\cite{jaincode,jaindata}}]\label{comp:matrix}
+For the field $K$ associated with ICARM curve 4239, the published
+certificate supplies the following data:
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Value\\
+\midrule
+Cutoff $T$ satisfying \eqref{eq:bdf} & $314\,206$\\
+Degree-one prime ideals of norm $<T$ & $26\,921$\\
+Dimension of the certified relation space on this factor base & $26\,900$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The relations are the valuations modulo 2 of principal fractional ideals.
+The stated dimension is obtained after eliminating auxiliary prime-ideal
+columns. The certificate also provides the field identification and the
+numerical verification of \eqref{eq:bdf} at the stated cutoff.
+\end{computation}
+
+The numerical inequality is part of this computational input and is what
+certifies the stated cutoff. The relation space consists of genuine
+principal-ideal relations in $K$. All uses of the large relation calculation
+below refer to the published certificate.
+
+\begin{proposition}\label{prop:class}
+The ordinary class group of $K$ satisfies
+\[
+ g:=\dim_{\F_2}\Cl(K)[2]\le21.
+\]
+\end{proposition}
+\begin{proof}
+By \eqref{eq:bdf}, Computation~\ref{comp:matrix}, and
+Lemma~\ref{lem:characters}, the classes in $\mathcal B(T)$ generate
+$\Cl(K)/2\Cl(K)$. In a cubic field, degree-one primes suffice. A
+degree-three prime is principal; a degree-two prime above $p$ has ideal
+class inverse to that of the degree-one prime above $p$, whose norm is
+smaller. See also \cite[\S4.2]{ksw}.
+
+Thus there is a surjection from $\F_2^{26921}$ to
+$\Cl(K)/2\Cl(K)$. The certified principal-ideal relations give a
+$26900$-dimensional subspace of its kernel. Since $\Cl(K)$ is finite,
+\begin{equation}\label{eq:classbound}
+ \dim_{\F_2}\Cl(K)[2]
+ =\dim_{\F_2}\Cl(K)/2\Cl(K)
+ \le26921-26900=21.
+\end{equation}
+\end{proof}
+
+For an unambiguous identification of the computational input, we use
+\texttt{icarm4239.json.gz} from version 3.0 of the archive
+\cite{jaindata}. The source-code reference \cite{jaincode} is pinned to revision
+\begin{center}\small\ttfamily
+34113dc9525ee2d6f0ebc5285a82ccdd7941f281.
+\end{center}
+The original uncompressed witness JSON has SHA-256
+\begin{center}\footnotesize\ttfamily
+6dc7df4e6177beb2d494ad222aa504531108cee1e54bbab9f9568c4d1383e35b.
+\end{center}
+It contains $1\,453\,304$ principal-ideal relation records. This raw count
+is distinct from the dimension $26\,900$ used in \eqref{eq:classbound}.
+
+\section{The Brumer--Kramer bound}\label{sec:descent}
+
+We first record the local arithmetic. Write
+\begin{align*}
+P={}&2220713642109042278879558804334283,\\
+Q={}&350076611288142771705686553142744278077\cdot10^{90}\\
+ &+80907949598523263287577224658029115989670361\cdot10^{45}\\
+ &+16516064255191976556239262775289081591134547.
+\end{align*}
+These are the two large primes in the factorization of the discriminant
+recorded in \cite{ekl,jaindata}. Exact substitution in
+\eqref{eq:invariants} gives
+\begin{equation}\label{eq:deltafactor}
+ \Delta=2^{14}3^9 5^6 11^4 13^2 17^2 23^2 31^2
+         37^3 41^5 43^2 53^2 89^2 P Q.
+\end{equation}
+The maximal-order computation in \cite{jaindata} records
+\[
+ D_K=2^2\cdot3\cdot11^2\cdot37\cdot41\cdot P Q,
+ \qquad [\mathcal O_K:\Z[\theta]]=226711341392532467328000.
+\]
+These data satisfy $256\Delta=D_K[\mathcal O_K:\Z[\theta]]^2$.
+The local invariants are as follows.
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Prime(s) & $v_p(\Delta)$ & $v_p(c_4)$ & Reduction\\
+\midrule
+$2$ & 14 & 0 & multiplicative\\
+$3$ & 9 & 0 & multiplicative\\
+$5$ & 6 & 2 & additive\\
+$11$ & 4 & 2 & additive\\
+$13,17,23,31,43,53,89$ & 2 & 0 & multiplicative\\
+$37$ & 3 & 0 & multiplicative\\
+$41$ & 5 & 0 & multiplicative\\
+$P,Q$ & 1 & 0 & multiplicative\\
+\bottomrule
+\end{tabular}
+\end{center}
+The displayed integral model is minimal at every prime, since at every
+bad prime $v_p(c_4)<4$. Reduction types then follow from
+\cite[Proposition~VII.5.1]{silverman}.
+
+For an elliptic curve without rational 2-torsion, define
+\[
+ \Phi_m=\{p:E\text{ has multiplicative reduction at }p,
+                      \ v_p(\Delta)\text{ is even}\},
+\]
+and let $\Phi_a$ be the set of additive primes. If $n_p$ is the number
+of primes of $K$ above $p$, put
+\[
+ u(E)=
+ \begin{cases}1,&\Delta<0,\\2,&\Delta>0,\end{cases}
+ \qquad
+ n(E)=\#\Phi_m+\sum_{p\in\Phi_a}(n_p-1).
+\]
+Brumer and Kramer \cite[Proposition~7.1]{bk}, in the formulation of
+\cite[Proposition~3.1]{ksw}, prove
+\begin{equation}\label{eq:bk}
+ \dim_{\F_2}\Sel_2(E/\Q)\le g+u(E)+n(E).
+\end{equation}
+
+Here $u(E)=2$,
+\[
+ \Phi_m=\{2,13,17,23,31,43,53,89\},\qquad \Phi_a=\{5,11\}.
+\]
+To compute $n_5$ and $n_{11}$, set $t=3\theta+1$. A direct calculation gives
+\begin{equation}\label{eq:depressed}
+ t^3-3c_4t-2c_6=0.
+\end{equation}
+At 5, substitute $t=5z$ and divide by $125$. The resulting polynomial is
+integral at 5 and reduces to $z^3-4z=z(z-2)(z+2)$. Its three distinct
+roots lift, so $K\otimes\Q_5\simeq\Q_5^3$ and $n_5=3$.
+At 11, the valuations of the linear and constant coefficients in
+\eqref{eq:depressed} are both 2. Its Newton polygon is the single segment
+of slope $-2/3$. Each root has valuation $2/3$, so the cubic is irreducible
+over $\Q_{11}$ and defines a totally ramified extension. Hence $n_{11}=1$.
+
+It follows that
+\[
+ n(E)=8+(3-1)+(1-1)=10.
+\]
+Combining Proposition~\ref{prop:class} with \eqref{eq:bk} gives
+\begin{equation}\label{eq:selmer}
+ \dim_{\F_2}\Sel_2(E/\Q)\le21+2+10=33.
+\end{equation}
+
+\section{Parity and the proof of the rank theorem}\label{sec:parity}
+
+\begin{lemma}\label{lem:root}
+The global root number of $E$ is $w(E/\Q)=+1$.
+\end{lemma}
+\begin{proof}
+The local root-number formulas are those of
+\cite[Theorem~3.1]{dd}. At odd multiplicative primes, the splitting
+criterion gives split reduction exactly at $3,37,41$.
+At 2, the singular point of the reduced model is $(0,1)$; after writing
+$y=1+v$, its tangent cone is $v(v+x)$. Thus reduction at 2 is split as well.
+There are four split multiplicative primes in total, so the product
+of all multiplicative local signs is $+1$.
+
+At the additive primes,
+\[
+ v_5(j)=3\cdot2-6=0,\qquad v_{11}(j)=3\cdot2-4=2.
+\]
+Both reductions are potentially good. The formula
+\cite[Theorem~3.1(4)]{dd} gives
+\[
+ w_5=(-1)^{\lfloor5\cdot6/12\rfloor}=+1,\qquad
+ w_{11}=(-1)^{\lfloor11\cdot4/12\rfloor}=-1.
+\]
+The real place contributes $-1$, and good primes contribute $+1$.
+The product of all local root numbers is therefore $+1$.
+\end{proof}
+
+Set
+\[
+ r_{2^\infty}(E/\Q)
+ =\corank_{\Z_2}\Sel_{2^\infty}(E/\Q).
+\]
+The unconditional 2-parity theorem over $\Q$ states
+\begin{equation}\label{eq:parity}
+ (-1)^{r_{2^\infty}(E/\Q)}=w(E/\Q).
+\end{equation}
+We use \cite[Theorems~1.4 and~4.19]{dd}; the case $p=2$ is due to
+Monsky \cite{monsky}. This is a statement about the Selmer corank and
+does not require finiteness of $\Sha(E/\Q)$.
+
+For completeness, the inequalities connecting the Selmer corank to the
+rank and to the finite 2-Selmer group can be seen from the Kummer exact
+sequence \cite[Theorem~X.4.2(a)]{silverman}:
+\begin{equation}\label{eq:kummer}
+0\longrightarrow E(\Q)/2E(\Q)
+ \longrightarrow\Sel_2(E/\Q)
+ \longrightarrow\Sha(E/\Q)[2]\longrightarrow0.
+\end{equation}
+Let $t$ be the number of copies of $\Q_2/\Z_2$ in the maximal divisible
+subgroup of $\Sha(E/\Q)[2^\infty]$. Then
+$r_{2^\infty}=\rk E(\Q)+t$; see \cite[\S1]{dd}.
+Since $t\le\dim_{\F_2}\Sha(E/\Q)[2]$ and $E(\Q)[2]=0$,
+\eqref{eq:kummer} implies
+\begin{equation}\label{eq:corank}
+ \rk E(\Q)\le r_{2^\infty}(E/\Q)
+              \le\dim_{\F_2}\Sel_2(E/\Q).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The 32 independent points of Elkies, Klagsbrun, and Li give
+$\rk E(\Q)\ge32$ \cite{ekl}; the point data and a lower-bound
+certificate are also included in \cite{jaindata}. Combining this with
+\eqref{eq:selmer} and \eqref{eq:corank} gives
+\[
+ 32\le\rk E(\Q)\le r_{2^\infty}(E/\Q)\le33.
+\]
+By Lemma~\ref{lem:root} and \eqref{eq:parity}, the integer
+$r_{2^\infty}(E/\Q)$ is even. It must therefore equal 32, and the
+Mordell--Weil rank is also 32.
+\end{proof}
+
+\begin{remark}
+The proof determines the rank without determining the class-group 2-rank
+exactly. Indeed, the known points and \eqref{eq:bk} also give $g\ge20$,
+so the information used here yields only $20\le g\le21$.
+No equality between algebraic and analytic ranks is invoked.
+\end{remark}
+
+\Needspace{9\baselineskip}
+\begin{thebibliography}{Jai26b}\small\raggedright
+
+\bibitem[ERH]{erh}
+Axiom Math,
+\emph{The extended Riemann hypothesis for Dedekind zeta functions of totally real fields},
+preprint (2026), Corollary~1.2.
+\url{https://github.com/AxiomMath/erh-preprint}.
+The proof is complete relative to the averaged Colmez formula of Yuan--Zhang and the
+Brumer--Stark theorems of Dasgupta--Kakde and Dasgupta--Kakde--Silliman--Wang; its
+deduction from these is formalized in Lean~4 at
+\url{https://github.com/AxiomMath/erh-totally-real}.
+
+\bibitem[BDF08]{bdf}
+K. Belabas, F. Diaz y Diaz, and E. Friedman,
+\emph{Small generators of the ideal class group},
+Mathematics of Computation \textbf{77} (2008), no.~262, 1185--1197.
+\href{https://doi.org/10.1090/S0025-5718-07-02003-0}{doi:10.1090/S0025-5718-07-02003-0}.
+
+\bibitem[BK77]{bk}
+A. Brumer and K. Kramer,
+\emph{The rank of elliptic curves},
+Duke Mathematical Journal \textbf{44} (1977), no.~4, 715--743.
+\href{https://doi.org/10.1215/S0012-7094-77-04431-3}{doi:10.1215/S0012-7094-77-04431-3}.
+
+\bibitem[DD10]{dd}
+T. Dokchitser and V. Dokchitser,
+\emph{On the Birch--Swinnerton-Dyer quotients modulo squares},
+Annals of Mathematics (2) \textbf{172} (2010), no.~1, 567--596.
+\href{https://doi.org/10.4007/annals.2010.172.567}{doi:10.4007/annals.2010.172.567};
+\href{https://arxiv.org/abs/math/0610290}{arXiv:math/0610290}.
+
+\bibitem[EKL26]{ekl}
+N. D. Elkies, Z. Klagsbrun, and S. Li,
+\emph{Curve 4239}, ICARM Elliptic Curve Rank Leaderboard,
+submitted 15 October 2026. Equation, independent points, and discovery
+attribution.
+\url{https://elliptic-rank.icarm.cloud/curve/4239}.
+Accessed 27 November 2026.
+
+\bibitem[Jai26a]{jaincode}
+R. Jain,
+\emph{rankbound: a package for computing upper bounds on ranks of
+elliptic curves over $\Q$}, source code and certificate verifier (2026).
+Revision
+\href{https://github.com/rjain2470/rankbound/tree/34113dc9525ee2d6f0ebc5285a82ccdd7941f281}{\texttt{34113dc9525ee2d6f0ebc5285a82ccdd7941f281}}.
+\url{https://github.com/rjain2470/rankbound}.
+
+\bibitem[Jai26b]{jaindata}
+R. Jain,
+\emph{Rankbound}, version 3.0, dataset, Zenodo, 26 November 2026.
+\href{https://doi.org/10.5281/zenodo.24571366}{doi:10.5281/zenodo.24571366}.
+The certificate used here is \texttt{icarm4239.json.gz}.
+
+\bibitem[KSW19]{ksw}
+Z. Klagsbrun, T. Sherman, and J. Weigandt,
+\emph{The Elkies curve has rank 28 subject only to GRH},
+Mathematics of Computation \textbf{88} (2019), no.~316, 837--846.
+\href{https://doi.org/10.1090/mcom/3348}{doi:10.1090/mcom/3348};
+\href{https://arxiv.org/abs/1606.07178}{arXiv:1606.07178}.
+
+\bibitem[Mon96]{monsky}
+P. Monsky,
+\emph{Generalizing the Birch--Stephens theorem. I. Modular curves},
+Mathematische Zeitschrift \textbf{221} (1996), no.~3, 415--420.
+\href{https://doi.org/10.1007/PL00004518}{doi:10.1007/PL00004518}.
+
+\bibitem[Sha]{sharifi}
+R. Sharifi,
+\emph{Algebraic Number Theory}, lecture notes, Chapter~7,
+\S7.6, ``The Hilbert class field.''
+\url{https://www.math.ucla.edu/~sharifi/notes/algnum-ch07.html}.
+Accessed 27 November 2026.
+
+\bibitem[Sil09]{silverman}
+J. H. Silverman,
+\emph{The Arithmetic of Elliptic Curves}, second edition,
+Graduate Texts in Mathematics, vol.~106, Springer, New York, 2009.
+\href{https://doi.org/10.1007/978-0-387-09494-6}{doi:10.1007/978-0-387-09494-6}.
+
+\end{thebibliography}
+\end{document}

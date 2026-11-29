@@ -11,6 +11,12 @@ the Brumer–Stark theorems of Dasgupta–Kakde and Dasgupta–Kakde–Silliman�
 The deduction of the main theorems from these three theorems is formalized in Lean 4 at
 [AxiomMath/erh-totally-real](https://github.com/AxiomMath/erh-totally-real); Appendix A of the paper describes it.
 
+## Application: a curve of rank 32
+
+[rank32/rank32_paper.pdf](rank32/rank32_paper.pdf) (source in the same folder) uses the theorem for totally real fields,
+together with a published class-group certificate, to show that the Elkies–Klagsbrun–Li curve (ICARM curve 4239)
+has Mordell–Weil rank exactly 32, without assuming BSD or the finiteness of the Tate–Shafarevich group.
+
 ## Building
 
 ```sh
